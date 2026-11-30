@@ -1,0 +1,364 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الأكواد والخدمات</title>
+<style>
+:root{--p:#14506e;--pd:#0d3a50;--bg:#f3f6f8;--t:#17242e;--m:#5c6f7c;--card:#fff;--acc:#0e7c5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Naskh Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--t);font-size:16px;line-height:1.6}
+header{background:linear-gradient(160deg,var(--p),var(--pd));color:#fff;padding:20px 16px 16px}
+header h1{margin:0;font-size:21px;display:flex;align-items:center;gap:8px}
+header p{margin:6px 0 0;font-size:13px;opacity:.92}
+.wrap{max-width:680px;margin:auto}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 6px}
+.search input{width:100%;min-height:46px;border:1px solid #c9d5dc;border-radius:12px;padding:0 40px 0 12px;font-size:16px;background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235c6f7c" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>') no-repeat right 12px center/20px}
+nav.tabs{display:flex;gap:6px;padding:4px 12px 10px;overflow-x:auto}
+nav.tabs button{flex:1;min-width:88px;border:1px solid #c9d5dc;background:#fff;color:var(--m);border-radius:12px;padding:8px 4px;font-size:13px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+nav.tabs svg{width:20px;height:20px}
+main{padding:0 12px 30px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--p);display:flex;align-items:center;gap:8px}
+.card h2 svg{width:22px;height:22px;flex:none}
+.note{font-size:13px;color:var(--m);background:#fdf6e3;border:1px solid #f0e2b6;border-radius:10px;padding:8px 10px;margin:8px 0}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4}
+.item:last-child{border:0}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-size:15px}
+.item .tx small{color:var(--m);display:block;font-size:12.5px}
+.code{direction:ltr;background:#eef4f8;border:1px solid #d3e0e8;color:var(--pd);border-radius:8px;padding:3px 8px;font-size:13.5px;font-family:ui-monospace,monospace;white-space:nowrap}
+a.dial{display:inline-flex;align-items:center;gap:4px;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:6px 10px;font-size:13px;margin-top:5px}
+a.dial svg{width:14px;height:14px}
+.src{font-size:11.5px;color:var(--m)}
+.src a{color:var(--p);text-decoration:none;border-bottom:1px dotted}
+ol.steps{margin:6px 0 0;padding-right:20px}
+ol.steps li{margin-bottom:8px;font-size:14.5px}
+.contact{font-size:13px;color:var(--m);border-top:1px dashed #d3e0e8;margin-top:8px;padding-top:8px}
+.how{font-size:13.5px;background:#eef7f2;border:1px solid #cde8da;border-radius:10px;padding:8px 10px;margin-top:8px}
+footer{text-align:center;color:var(--m);font-size:12px;padding:16px}
+#toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:var(--pd);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;display:none;z-index:9}
+.hidden{display:none}
+</style></head><body>
+<header><div class="wrap">
+<h1><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+دليل الأكواد والخدمات</h1>
+<p>أكواد USSD والخدمات البنكية والاتصالات في السودان — كل كود بمصدرو الرسمي وتاريخو. بشتغل أوفلاين وبيتحدّث تلقائي.</p>
+</div></header>
+<div class="wrap">
+<div class="search"><input id="q" type="search" placeholder="دور على كود أو خدمة… (مثال: رصيد، تحويل، بنكك)" aria-label="بحث"></div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<footer>آخر تحديث للمحتوى: <span id="upd"></span> · النسخة <span id="ver"></span><br>الأكواد من الصفحات الرسمية للجهات، وبتتغير — لو كود ما اشتغل، راجع المصدر أو خدمة العملاء.</footer>
+</div>
+<div id="toast"></div>
+<script>
+const EMBEDDED = {
+ "version": 1,
+ "updated": "2026-11-30",
+ "telecom": [
+  {
+   "name": "سوداني",
+   "icon": "phone",
+   "items": [
+    {
+     "title": "معرفة الرصيد",
+     "code": "*222#",
+     "note": "",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "تحويل رصيد لشريحة تانية",
+     "code": "*303*المبلغ*الرقم*0000#",
+     "note": "اكتب المبلغ والرقم المستقبل مكان الكلمتين",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "معرفة باقي البيانات",
+     "code": "*4*0#",
+     "note": "",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "اتصال من غير رصيد (على حساب التاني)",
+     "code": "*0*الرقم#",
+     "note": "تكلفة المكالمة على الرقم المستقبل",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "تفعيل العروض",
+     "code": "*6#",
+     "note": "",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "تحويل من دفع آجل لدفع مقدم",
+     "code": "*444#",
+     "note": "",
+     "src": "sudani-faq"
+    },
+    {
+     "title": "باقة ريح بالك يوم",
+     "code": "*1#",
+     "note": "50 دقيقة داخل الشبكة + إنترنت، صالحة يوم واحد، 2,000 ج",
+     "src": "sudani-packs"
+    },
+    {
+     "title": "باقة ريح بالك أسبوع",
+     "code": "*5#",
+     "note": "500 دقيقة داخل الشبكة، صالحة أسبوع، 14,200 ج",
+     "src": "sudani-packs"
+    },
+    {
+     "title": "باقة ريح بالك شهر",
+     "code": "*50#",
+     "note": "1500 دقيقة داخل الشبكة، صالحة 30 يوم، 50,000 ج",
+     "src": "sudani-packs"
+    },
+    {
+     "title": "باقة ريح بالك Max",
+     "code": "*55#",
+     "note": "1000 دقيقة داخل الشبكة، صالحة 30 يوم",
+     "src": "sudani-packs"
+    }
+   ],
+   "contact": "خدمة العملاء: ‎+249120120120‎ — info@sudani.sd"
+  },
+  {
+   "name": "زين",
+   "icon": "phone",
+   "items": [
+    {
+     "title": "معرفة الرصيد",
+     "code": "*888#",
+     "note": "",
+     "src": "zain-topup"
+    },
+    {
+     "title": "قائمة الخدمة الذاتية (ZBot)",
+     "code": "*123#",
+     "note": "تغيير الرقم السري، الاشتراك وإلغاء الخدمات الإضافية، معرفة الخدمات الحالية",
+     "src": "zain-zbot"
+    }
+   ],
+   "contact": "خدمة العملاء: 123 من أي رقم زين — ‎+249912300000‎ من كل الشبكات"
+  },
+  {
+   "name": "MTN",
+   "icon": "phone",
+   "items": [],
+   "contact": "خدمة العملاء: 0921111111 — customercare@mtn.sd",
+   "note": "الموقع الرسمي لـMTN السودان ما بينشر أكواد USSD (صفحة الأسئلة عندهم \"قريباً\"). استخدم تطبيق MyMTN أو اتصل بخدمة العملاء. ما بنضيف أكواد من مواقع خارجية قبل ما نتأكد منها من مصدر رسمي."
+  }
+ ],
+ "banks": [
+  {
+   "name": "بنك الخرطوم",
+   "icon": "bank",
+   "ussd": "*1913#",
+   "items": [
+    {
+     "title": "التحويل لحساب تاني في بنك الخرطوم",
+     "code": "*1913#",
+     "note": "بالجنيه السوداني فقط، من القائمة بعد التسجيل",
+     "src": "bok-ussd"
+    },
+    {
+     "title": "الاستعلام عن الرصيد",
+     "code": "*1913#",
+     "note": "من القائمة بعد التسجيل",
+     "src": "bok-ussd"
+    },
+    {
+     "title": "آخر 5 معاملات",
+     "code": "*1913#",
+     "note": "من القائمة بعد التسجيل",
+     "src": "bok-ussd"
+    },
+    {
+     "title": "تحديث سؤال الأمان",
+     "code": "*1913#",
+     "note": "من القائمة: 4 (الإعدادات) ثم 3",
+     "src": "bok-ussd"
+    },
+    {
+     "title": "تعطيل الخدمة",
+     "code": "*1913#",
+     "note": "من القائمة: 4 (الإعدادات) ثم 4",
+     "src": "bok-ussd"
+    },
+    {
+     "title": "إطلاق الخدمة وتغطية الشبكات",
+     "code": "*1913#",
+     "note": "بيان البنك: أول بنك سوداني يتيح التحويل بدون إنترنت؛ الرمز 1913 على سنة تأسيس البنك",
+     "src": "bok-news"
+    }
+   ],
+   "how": "التسجيل لمرة واحدة: اطلب *1913# من الرقم المسجل في البنك، أدخل رقم CIF، ثم رقم الهوية الوطنية وتاريخ الميلاد، وافق على الشروط، واختار رقم سري (MPIN) وسؤال أمان. الخدمة للأفراد السودانيين، بتشتغل من جهاز واحد مسجل، وما محتاجة إنترنت ولا هاتف ذكي.",
+   "contact": "خدمة العملاء: 1913 — ‎+249187040600‎ — info@bok.sd",
+   "note": "حسب بيان البنك: المرحلة الأولى من الخدمة شغالة مع مشتركي MTN، والتوسعة لمشتركي زين وسوداني جارية."
+  },
+  {
+   "name": "بنك فيصل الإسلامي",
+   "icon": "bank",
+   "items": [],
+   "note": "ما في كود USSD منشور في موقع البنك الرسمي. قنواته الإلكترونية: البنك الإلكتروني (ebank.fib-sd.com)، تطبيق فوري، كويك باي، وفتح الحساب أونلاين من موقع البنك.",
+   "contact": "الكول سنتر: 6161 — info@fib-sd.com"
+  }
+ ],
+ "guides": [
+  {
+   "title": "لو الإنترنت ضعيف أو مقطوع",
+   "steps": [
+    "عميل بنك الخرطوم: اطلب *1913# وسجّل مرة واحدة، وبعدها حوّل واسأل عن رصيدك بدون إنترنت.",
+    "سوداني: كل الأكواد فوق بتشتغل بدون إنترنت (رصيد، تحويل، باقات).",
+    "زين: *888# للرصيد و*123# لإدارة خدماتك.",
+    "بطاقة الصراف (ATM) بتفضل شغالة لما التطبيقات واقفة."
+   ],
+   "src": "status-sd"
+  },
+  {
+   "title": "حوّلت رصيد سوداني لرقم غلط",
+   "steps": [
+    "الاسترجاع ممكن بس لو المبلغ لسه موجود والرقم التاني ما استخدمو خلال 48 ساعة.",
+    "للمبالغ الأقل من 1000 ج: أحضر إقرار مشفوع باليمين من المحكمة أو محامي أو بلاغ من النيابة وسلّمو لأقرب مركز رعاية عملاء سوداني.",
+    "للمبالغ الأكبر أو أي تفاصيل زيادة: راجع مركز رعاية عملاء سوداني مباشرة."
+   ],
+   "src": "sudani-faq"
+  },
+  {
+   "title": "فتح حساب بنكي أونلاين",
+   "steps": [
+    "بنك فيصل الإسلامي عندو خدمة \"فتح الحساب أونلاين\" رسمية من موقع البنك: fib-sd.com/ar/services",
+    "تطبيقات البنوك زي بنكك بتتيح فتح حساب إلكتروني (حسب دليل status.sd، مصدر خارجي).",
+    "جهّز الهوية الوطنية ورقم هاتف باسمك."
+   ],
+   "src": "fib-services"
+  },
+  {
+   "title": "تحويل بنكي فاشل أو متأخر",
+   "steps": [
+    "احتفظ بإشعار العملية (سكرين شوت أو رسالة).",
+    "راجع اسم المستفيد ورقم حسابو قبل أي محاولة تانية.",
+    "اتصل بالبنك فوراً: بنك الخرطوم 1913، بنك فيصل 6161."
+   ],
+   "src": "status-sd"
+  },
+  {
+   "title": "قاعدة أمان واحدة",
+   "steps": [
+    "ما تشارك رمز التحقق (OTP) ولا الرقم السري (MPIN) مع أي زول، مهما قال.",
+    "موظف البنك الرسمي ما بطلب الرموز دي إطلاقاً."
+   ],
+   "src": "status-sd"
+  }
+ ],
+ "sources": {
+  "sudani-faq": {
+   "label": "سوداني — الأسئلة المكررة",
+   "url": "https://sudani.sd/%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%83%D8%B1%D8%B1%D8%A9/",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "sudani-packs": {
+   "label": "سوداني — باقات الدفع المقدم",
+   "url": "https://sudani.sd/prepaid-packages/",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "zain-topup": {
+   "label": "زين السودان — شحن الرصيد",
+   "url": "https://www.sd.zain.com/ar/top-up",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "zain-zbot": {
+   "label": "زين السودان — قنوات الخدمة الذاتية",
+   "url": "https://www.sd.zain.com/ar/self-servicse-channels",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "bok-ussd": {
+   "label": "بنك الخرطوم — صفحة خدمة USSD على نطاق البنك الرسمي",
+   "url": "https://uat-sudan.bankofkhartoum.com/ar/page/ussd",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "fib-services": {
+   "label": "بنك فيصل الإسلامي — الخدمات",
+   "url": "https://fib-sd.com/ar/services",
+   "date": "اطلعنا عليه 30 نوفمبر 2026"
+  },
+  "status-sd": {
+   "label": "status.sd — دليل تطبيقات البنوك السودانية (مصدر خارجي)",
+   "url": "https://status.sd/blog/sudanese-banking-apps-guide-alternatives",
+   "date": "أكتوبر 2026"
+  },
+  "bok-news": {
+   "label": "النيلين — بيان بنك الخرطوم عن إطلاق USSD",
+   "url": "https://www.alnilin.com/13460761.htm",
+   "date": "مارس 2026"
+  }
+ }
+}
+;
+let DATA = EMBEDDED;
+const $=s=>document.querySelector(s);
+const IC={
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6M4 9v10m16-10v10M2 19h20M8 12v5m4-5v5m4-5v5"/></svg>',
+steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+src:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>',
+dial:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
+function tel(code){const m=code.match(/^[\*\d]+/);if(!m)return null;return 'tel:'+m[0].replace(/#/g,'%23')}
+function srcLine(k){const s=DATA.sources[k];if(!s)return '';return `<span class="src">المصدر: <a href="${s.url}">${s.label}</a> · ${s.date}</span>`}
+function itemHtml(it){let h=`<div class="item"><div class="tx"><b>${it.title}</b>`;
+if(it.note)h+=`<small>${it.note}</small>`;
+const t=tel(it.code);
+if(t)h+=`<a class="dial" href="${t}">${IC.dial} اتصل</a> `;
+h+=srcLine(it.src)+`</div><span class="code">${it.code}</span></div>`;return h}
+function cardFor(op){
+let h=`<div class="card"><h2>${IC[op.icon]||IC.phone} ${op.name}</h2>`;
+if(op.note)h+=`<div class="note">${op.note}</div>`;
+op.items.forEach(it=>h+=itemHtml(it));
+if(op.how)h+=`<div class="how">${op.how}</div>`;
+if(op.contact)h+=`<div class="contact">${op.contact}</div>`;
+return h+'</div>'}
+const TABS=[['telecom','الاتصالات','phone'],['banks','البنوك','bank'],['guides','خطوات عملية','steps'],['sources','المصادر','src']];
+let cur=new URLSearchParams(location.search).get('tab')||'telecom';if(!TABS.some(x=>x[0]===cur))cur='telecom';
+function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===cur?'on':''}">${IC[t[2]]}${t[1]}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.t;render()})}
+function render(){
+renderTabs();
+const q=($('#q').value||'').trim();
+let h='';
+const match=(s)=>!q||s.includes(q);
+if(cur==='telecom'){
+DATA.telecom.forEach(op=>{
+if(q){const items=op.items.filter(it=>match(it.title+it.code+it.note));const rest=match(op.name+(op.note||'')+(op.contact||''));
+if(!items.length&&!rest)return;
+const c={...op,items:q?items:op.items};h+=cardFor(c)}else h+=cardFor(op)});
+}else if(cur==='banks'){
+DATA.banks.forEach(op=>{
+if(q){const items=op.items.filter(it=>match(it.title+it.code+it.note+(op.how||'')));const rest=match(op.name+(op.note||'')+(op.contact||'')+(op.how||''));
+if(!items.length&&!rest)return;
+h+=cardFor({...op,items:q?items:op.items})}else h+=cardFor(op)});
+}else if(cur==='guides'){
+DATA.guides.forEach(g=>{
+if(q&&!match(g.title+g.steps.join(' ')))return;
+h+=`<div class="card"><h2>${IC.steps} ${g.title}</h2><ol class="steps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${srcLine(g.src)}</div>`});
+}else{
+Object.entries(DATA.sources).forEach(([k,s])=>{
+if(q&&!match(s.label+s.url))return;
+h+=`<div class="card"><h2>${IC.src} ${s.label}</h2><a class="src" style="font-size:14px" href="${s.url}">${s.url}</a><div class="src">${s.date}</div></div>`});
+}
+$('#main').innerHTML=h||'<div class="card">ما في نتائج لبحثك.</div>'}
+$('#q').addEventListener('input',render);
+function paint(){$('#upd').textContent=DATA.updated;$('#ver').textContent=DATA.version;render()}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+paint();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{
+try{
+if(!location.protocol.startsWith('http'))return;
+let fresh=null;
+try{const r=await fetch('data.json?ts='+Date.now(),{cache:'no-store'});if(r.ok)fresh=await r.json()}catch(e){}
+if(!fresh)return;
+const stored=JSON.parse(localStorage.getItem('ussd-data')||'null');
+if(stored&&stored.version>=DATA.version&&(!fresh||stored.version>=fresh.version)){DATA=stored;paint()}
+if(fresh.version>DATA.version){DATA=fresh;localStorage.setItem('ussd-data',JSON.stringify(fresh));paint();toast('تم تحديث المحتوى تلقائياً من النت')}
+}catch(e){}})();
+</script></body></html>
