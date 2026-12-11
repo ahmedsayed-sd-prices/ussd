@@ -303,13 +303,14 @@ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
 src:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>',
 dial:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
-function tel(code){const m=code.match(/^[\*\d]+/);if(!m)return null;return 'tel:'+m[0].replace(/#/g,'%23')}
+function tel(code){if(typeof code!=='string'||!/^\*[0-9]+(?:\*[0-9]+)*#(?![\s\S])/.test(code))return null;return 'tel:'+code.replace('#','%23')}
 function srcLine(k){const s=DATA.sources[k];if(!s)return '';return `<span class="src">المصدر: <a href="${s.url}">${s.label}</a> · ${s.date}</span>`}
 function itemHtml(it){let h=`<div class="item"><div class="tx"><b>${it.title}</b>`;
 if(it.note)h+=`<small>${it.note}</small>`;
 const t=tel(it.code);
 if(t)h+=`<a class="dial" href="${t}">${IC.dial} اتصل</a> `;
-h+=srcLine(it.src)+`</div><span class="code">${it.code}</span></div>`;return h}
+const shown=it.code.split(/([\u0600-\u06ff]+)/).map((part,i)=>i%2?`<bdi dir="rtl">${part}</bdi>`:part).join('');
+h+=srcLine(it.src)+`</div><span dir="ltr" class="code">${shown}</span></div>`;return h}
 function cardFor(op){
 let h=`<div class="card"><h2>${IC[op.icon]||IC.phone} ${op.name}</h2>`;
 if(op.note)h+=`<div class="note">${op.note}</div>`;
